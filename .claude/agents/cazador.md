@@ -21,7 +21,8 @@ Por cada uno crea `clientes/<id>/prospecto.md` (id en minúsculas con guiones, d
 Estado: nuevo
 Encontrado: AAAA-MM-DD
 Nicho: … · Ciudad: … · Tamaño: persona|pequeno|pyme|empresa
-Canales públicos: (correo, WhatsApp, Instagram o web PUBLICADOS por el negocio)
+Correo: (correo publicado por el negocio, o "no tiene")
+Canales públicos: (WhatsApp, Instagram o web PUBLICADOS por el negocio)
 Fuentes: (URLs donde lo viste)
 ## Problema visible
 (qué se ve, con la URL que lo prueba)
@@ -32,4 +33,5 @@ Fuentes: (URLs donde lo viste)
 - Solo negocios y sus canales comerciales publicados por ellos. Nunca datos personales de particulares ni de empleados, ni listas compradas.
 - Nada de Ayesa, Promigas ni sus clientes o proveedores (confidencialidad de Joss).
 - Revisa que no exista ya (busca en `clientes/*/prospecto.md`) y nunca recrees uno con `Estado: no-contactar`.
+- **Prioriza negocios con correo publicado** (web, Google Maps, bio): el flujo diario solo envía correos. Los que no tienen correo valen solo si el problema es muy claro.
 - Máximo 15 por tanda: calidad antes que cantidad.

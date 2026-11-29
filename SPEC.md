@@ -30,7 +30,7 @@ Joss: "no te pedí un frontend; quería una fábrica de muchos agentes que traig
 - [x] Borrado el panel web (Next.js, páginas, componentes, proxy). Se conserva el motor probado (`src/lib/`), el generador, las demos y los precios.
 - [x] `npm run f`: única puerta de los agentes a los datos de clientes, con las mismas validaciones.
 - [x] 18 agentes en `.claude/agents/` (comercial, proyecto, producción, negocio) y el orquestador en `CLAUDE.md`.
-- [x] Prospectos en `clientes/<id>/prospecto.md`; envíos de correo por Gmail solo con el "envía" de Joss.
+- [x] Prospectos en `clientes/<id>/prospecto.md`; "inicia día" corre todo el flujo y envía los correos sin preguntar.
 - [x] IVA: no se suma; `finanzas` y `cotizador` vigilan el tope de 3.500 UVT.
 
 ## Condiciones comerciales (decididas el 2026-11-29)

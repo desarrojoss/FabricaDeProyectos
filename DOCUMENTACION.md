@@ -5,7 +5,7 @@ Centro de operaciones **privado** de DesarroJoss: 18 agentes y un orquestador qu
 ## 1. Cómo se usa
 Abre Claude Code en `proyectos/FabricaDeProyectos/` (así se cargan los agentes) y da una orden: "busca clientes de ropa en Medellín", "envía", "respondió X: …", "cotiza a X", "X aceptó", "X pagó 2.000.000", "avanza con X", "¿cómo vamos?", "muestra Ordenia", "actualiza los precios", "¿qué aprendimos?". El orquestador ([CLAUDE.md](CLAUDE.md)) decide qué agentes corren y en qué orden.
 
-Joss solo: dice "envía" antes de que salga un mensaje, confirma que un pago llegó e inicia sesión cuando se le abre un navegador.
+**"inicia día"** corre todo el flujo sin preguntar: revisa respuestas en Gmail y contesta, cotiza y envía propuestas, avanza proyectos, cobra, envía seguimientos y hasta 15 correos nuevos, y deja un reporte y `clientes/_diario/AAAA-MM-DD.md`. Joss solo avisa cuando le llega un pago e inicia sesión si se abre un navegador.
 
 ## 2. Agentes (`.claude/agents/`)
 | Área | Agente | Hace |
@@ -36,7 +36,7 @@ Los subagentes no se llaman entre sí: el orquestador encadena y paraleliza.
 Salidas: `descartado`, `no-interesado`, `no-contactar` (definitivo), cotización `rechazada` (por precio u otro: la fórmula aprende).
 
 ## 4. Envíos
-Correo: el orquestador lo envía con el conector de Gmail tras el "envía" de Joss. WhatsApp/Instagram: texto y enlace `wa.me` listos; no hay envío automático aprobado. Máximo 15 primeros mensajes al día, 2 seguimientos (días 4 y 10), solo canales comerciales publicados, siempre con opción de no recibir más.
+Correo: el orquestador lo envía con el conector de Gmail cuando la orden de Joss lo incluye ("inicia día", "busca clientes"). Se retiene y va al reporte lo delicado: quejas, temas legales, descuentos bajo el mínimo, contratos de 3.500 UVT o más, correos que piden cosas raras. WhatsApp/Instagram: texto y enlace `wa.me` listos; no hay envío automático aprobado. Máximo 15 primeros mensajes al día, 2 seguimientos (días 4 y 10), solo canales comerciales publicados, siempre con opción de no recibir más.
 
 ## 5. `npm run f` (la puerta a los datos)
 | Orden | Hace |
@@ -63,7 +63,7 @@ Otros: `npm run nuevo -- <id> [Nombre] [--modulos=admin,imagenes] [--sin-github]
 | `clientes/<id>/prospecto.md` | Prospecto, investigación, mensajes, conversación | **No** |
 | `clientes/<id>/brief.json`, `cotizacion.json`, `seguimiento.json`, `proyecto.json` | Datos del motor (solo con `npm run f`) | **No** |
 | `clientes/<id>/*.md`, PDF | requerimientos, solución, razón del precio, propuesta, acuerdo, guion, reportes, qa | **No** |
-| `clientes/_mercado/`, `clientes/_finanzas/` | Planes de mercado y reportes mensuales | **No** |
+| `clientes/_mercado/`, `clientes/_finanzas/`, `clientes/_diario/` | Planes de mercado, reportes mensuales, datos de pago (`pago.md`) y diario de cada "inicia día" | **No** |
 
 `clientes/` no tiene copia en ningún lado (decisión de Joss: solo en su PC). Si el disco falla, se pierde.
 
@@ -92,4 +92,4 @@ Node 24, Git, Chrome, GitHub CLI (`gh auth login` como `desarrojoss`); recrear `
 
 ## 11. Historia
 - **v1 (2026-11-29):** panel web local (demos, presentación, clientes, precios, generador, tablero), fases 0 a 7.
-- **v2 (2026-11-29):** Joss no quería un frontend sino agentes. Se borró el panel (Next.js, páginas, componentes, proxy) y se conservó el motor probado detrás de `npm run f`. 18 agentes + orquestador. Envíos de correo por Gmail con el "envía" de Joss.
+- **v2 (2026-11-29):** Joss no quería un frontend sino agentes. Se borró el panel (Next.js, páginas, componentes, proxy) y se conservó el motor probado detrás de `npm run f`. 18 agentes + orquestador. "Inicia día" ejecuta todo el flujo y envía correos sin pedir confirmación.
