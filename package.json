@@ -1,31 +1,19 @@
 {
   "name": "fabrica-de-proyectos",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev -H 127.0.0.1 -p 4000",
-    "build": "next build",
-    "start": "next start -H 127.0.0.1 -p 4000",
-    "lint": "eslint",
+    "f": "node scripts/fabrica.ts",
     "catalogo": "node scripts/catalogo.ts",
-    "test": "node --test src/lib/*.test.ts",
     "demo": "node demo.mjs",
-    "panel": "next build && next start -H 127.0.0.1 -p 4000",
     "trm": "node scripts/trm.ts",
-    "nuevo": "node scripts/nuevo.ts"
-  },
-  "dependencies": {
-    "next": "16.4.5",
-    "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "nuevo": "node scripts/nuevo.ts",
+    "test": "node --test src/lib/*.test.ts",
+    "tipos": "tsc"
   },
   "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.4.5",
+    "@types/node": "^24",
     "typescript": "^5"
-  },
-  "type": "module"
+  }
 }

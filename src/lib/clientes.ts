@@ -171,7 +171,8 @@ export function guardarBrief(raiz: string, datos: FormData, id?: string, hoy = h
   let anterior: Brief | undefined;
   if (id !== undefined) {
     anterior = leerFicha(raiz, id)?.brief;
-    if (!anterior) throw new DatoInvalido("Ese cliente no existe.");
+    // un prospecto (carpeta sin brief) recibe su brief en su misma carpeta
+    if (!anterior && !(idValido(id) && existsSync(join(carpetaClientes(raiz), id)))) throw new DatoInvalido("Ese cliente no existe.");
   } else {
     const base = aId(campos.negocio || campos.cliente) || "cliente";
     id = base;

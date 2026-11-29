@@ -7,11 +7,11 @@ Centro de operaciones privado de DesarroJoss: lo sabe todo de la marca y de sus 
 
 ## Decisiones (2026-11-29)
 - **Privada**: repo privado `desarrojoss/FabricaDeProyectos`. Nunca es tema en TikTok ni card en el Portafolio.
-- **Solo local, sin despliegue**: arranca procesos en el PC. El servidor escucha solo en `127.0.0.1` (puerto 4000) para que nadie en la red pueda usarlo.
+- **Solo local, sin despliegue**: arranca procesos en el PC (demos solo en `127.0.0.1`).
 - **Datos de clientes** (`clientes/`): gitignored, solo en el PC de Joss. No tienen respaldo en git.
 - **Precios**: la fábrica aprende de los precios en tendencia y propone. Hasta que DesarroJoss tenga fama, se cobra más barato que el mercado. El precio final depende de lo que pide el cliente y de qué cliente es; decide Joss.
 - Credenciales en `.env.local` (con `.env.local.example` versionado). Repos de clientes privados.
-- Stack: Next.js (App Router) + TypeScript, CSS sin framework. Sin Cache Components: es una app local y todo se lee en vivo.
+- Stack: v1 era Next.js; desde la v2 es TypeScript ejecutado por Node 24 (sin frontend) más agentes de Claude Code.
 
 ## Fases
 Cada fase termina verificada de punta a punta, con commit y push.
@@ -24,6 +24,14 @@ Cada fase termina verificada de punta a punta, con commit y push.
 - [x] **5. Generador**: con la cotización «Aceptada», desde la ficha del cliente o `npm run nuevo -- <cliente> [Nombre]` crea `proyectos/<Nombre>/` a partir de `plantillas/` (base · panel con usuario en Firebase · fotos en Cloudinary): SPEC con las fases y lo vendido como casillas, CLAUDE.md de proyecto de cliente y `.env.local.example`. Solo entrega si instala, prueba, pasa lint y compila; commit como `desarrojoss` y repo **privado** (reintentable si GitHub falla). No crea cuentas ni despliega: eso es la fase 0 de cada proyecto.
 - [x] **6. Tablero de clientes**: `/tablero` agrupa por etapa (en desarrollo, esperando respuesta, por cotizar, entregados, no se hicieron) con fase actual, pendientes, próxima entrega, precio, estado de pago, total por cobrar y alertas (anticipo, atrasos, propuesta sin respuesta o vencida, entregado sin cobrar). `/clientes/<id>/seguimiento`: avance leído en vivo del `SPEC.md` del proyecto, entrega, pendientes (míos o del cliente), pagos (se anulan, no se borran), notas e historial completo. Datos propios en `clientes/<id>/seguimiento.json`.
 - [x] **7. Cierre**: recorrido completo brief → propuesta → proyecto (repo privado real) → seguimiento → demo encendida → cobro final, clonado desde cero y [DOCUMENTACION.md](DOCUMENTACION.md). **Versión 1 completa (2026-11-29).**
+
+## Versión 2: agentes (2026-11-29)
+Joss: "no te pedí un frontend; quería una fábrica de muchos agentes que traigan clientes y analicen lo que quieren, como un project manager, con un orquestador".
+- [x] Borrado el panel web (Next.js, páginas, componentes, proxy). Se conserva el motor probado (`src/lib/`), el generador, las demos y los precios.
+- [x] `npm run f`: única puerta de los agentes a los datos de clientes, con las mismas validaciones.
+- [x] 18 agentes en `.claude/agents/` (comercial, proyecto, producción, negocio) y el orquestador en `CLAUDE.md`.
+- [x] Prospectos en `clientes/<id>/prospecto.md`; envíos de correo por Gmail solo con el "envía" de Joss.
+- [x] IVA: no se suma; `finanzas` y `cotizador` vigilan el tope de 3.500 UVT.
 
 ## Condiciones comerciales (decididas el 2026-11-29)
 - COP en Colombia; otro país en USD o su moneda. La referencia de mercado es colombiana.

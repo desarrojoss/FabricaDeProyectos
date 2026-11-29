@@ -180,3 +180,12 @@ test("un archivo dañado no esconde a los demás clientes", () =>
     const { fichas, danadas } = leerFichas(raiz);
     assert.deepEqual([fichas.map((f) => f.id), danadas], [[bueno], [malo]]);
   }));
+
+test("un prospecto recibe su brief en su propia carpeta; un id inventado no", () =>
+  conRaiz((raiz) => {
+    cpSync(join(fabrica, "precios"), join(raiz, "clientes", "cafe-prospecto"), { recursive: true });
+    assert.equal(guardarBrief(raiz, brief(), "cafe-prospecto"), "cafe-prospecto");
+    assert.ok(existsSync(join(raiz, "clientes", "cafe-prospecto", "brief.json")));
+    assert.throws(() => guardarBrief(raiz, brief(), "no-existe"), DatoInvalido);
+    assert.throws(() => guardarBrief(raiz, brief(), "../fuera"), DatoInvalido);
+  }));

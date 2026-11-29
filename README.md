@@ -1,20 +1,16 @@
 # Fábrica de Proyectos
 
-Centro de operaciones **privado** de DesarroJoss. Corre solo en local; no se despliega.
+Centro de operaciones **privado** de DesarroJoss: un orquestador y 18 agentes que consiguen clientes, cotizan, construyen y cobran. Solo en este PC; no se despliega.
+
+Abre Claude Code en esta carpeta y da órdenes ("busca clientes", "¿cómo vamos?"). Comandos del motor:
 
 ```bash
 npm install
-npm run panel      # panel en http://localhost:4000 (presentación en /presentar)
-npm run dev        # el mismo panel en modo desarrollo
-npm run catalogo   # estado de todos los proyectos (-- <id> para el detalle)
+npm run f            # ayuda: preguntas, brief, ver, cotizar, propuesta, seguimiento, tablero, precios
+npm run nuevo -- <cliente> [Nombre]
+npm run catalogo
+node demo.mjs <id> [local|prod]
 npm test
-npm run trm        # actualiza el dólar (TRM oficial)
-npm run nuevo -- <cliente> [Nombre]   # crea el proyecto de un cliente aceptado
-node demo.mjs ordenia        # levanta una demo (prod abre la publicada)
-node demo.mjs status         # qué está encendido
-node demo.mjs stop todo
 ```
 
-Los clientes se guardan en `clientes/` (solo en este PC, sin copia en git).
-
-Todo explicado en [DOCUMENTACION.md](DOCUMENTACION.md) · Plan: [SPEC.md](SPEC.md) · Reglas: [CLAUDE.md](CLAUDE.md)
+Todo en [DOCUMENTACION.md](DOCUMENTACION.md) · Orquestador y reglas: [CLAUDE.md](CLAUDE.md)

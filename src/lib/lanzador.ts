@@ -1,4 +1,4 @@
-// Levanta, detiene y consulta las demos en local. Lo usan demo.mjs y (fase 3) el panel.
+// Levanta, detiene y consulta las demos en local. Lo usan demo.mjs y el generador.
 // ponytail: solo Windows (PowerShell, taskkill, rundll32); es el único PC donde corre la fábrica.
 import { execFile, execFileSync, spawn } from "node:child_process";
 import { closeSync, existsSync, mkdirSync, openSync, readFileSync, rmSync, writeFileSync } from "node:fs";
