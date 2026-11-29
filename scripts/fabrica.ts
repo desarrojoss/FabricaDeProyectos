@@ -7,6 +7,7 @@ import {
   DatoInvalido, ESTADOS, entregados, guardarBrief, guardarCotizacion, leerFicha, leerFichas, leerReferencia, sugerir,
 } from "../src/lib/clientes.ts";
 import { leerProyectoCliente } from "../src/lib/generador.ts";
+import { puedeEnviar } from "../src/lib/horario.ts";
 import { descuentoPara, dinero } from "../src/lib/precios.ts";
 import { propuestaPara } from "../src/lib/propuesta.ts";
 import { CONCEPTOS, cambiar, historia, leerAvance, leerSeguimiento, leerTablero, resumir, ETAPAS } from "../src/lib/seguimiento.ts";
@@ -168,6 +169,12 @@ try {
       if (t.danadas.length) console.log(`⚠ Archivos dañados en: ${t.danadas.join(", ")}`);
       break;
     }
+    case "horario": {
+      const h = puedeEnviar();
+      console.log(`${h.puede ? "SÍ" : "NO"} se pueden enviar mensajes comerciales ahora: ${h.motivo}.`);
+      if (!h.puede) process.exitCode = 2;
+      break;
+    }
     case "precios": {
       const ref = leerReferencia(raiz);
       const n = entregados(leerFichas(raiz).fichas);
@@ -177,7 +184,7 @@ try {
       break;
     }
     default:
-      console.log(`Órdenes: preguntas · brief [id] campo=valor… · ver <id> · cotizar <id> campo=valor… · propuesta <id> · seguimiento <id> op=… · tablero · precios
+      console.log(`Órdenes: preguntas · brief [id] campo=valor… · ver <id> · cotizar <id> campo=valor… · propuesta <id> · seguimiento <id> op=… · tablero · precios · horario
 Estados de cotización (estado=): ${Object.keys(ESTADOS).join(", ")} · motivoRechazo=precio|otro · moneda=COP|USD… copPorUnidad=
 Seguimiento op=: entrega fecha= texto= · entrega-cumplida · pendiente de=yo|cliente texto= · pendiente-listo elemento=<id> · pago valor= fecha= concepto=${Object.keys(CONCEPTOS).join("|")} [texto=] · pago-anular elemento=<id> · nota texto=`);
   }

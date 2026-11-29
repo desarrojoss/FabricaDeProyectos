@@ -60,7 +60,9 @@ Sin orden concreta pero con "trabaja" o "sigue": haz `tablero`, resuelve primero
 Joss
 DesarroJoss · Páginas, automatización e IA para negocios
 portafolio-xk85.vercel.app · @desarrojoss en TikTok
-``` Adjuntar el PDF: `attachments` con `content` = `sha256:<sha256sum del archivo>:<ruta absoluta con />`. Guarda el `threadId` como `Hilo Gmail:` en la ficha.
+```
+- **PDF adjunto**: `attachments` con `content` = `sha256:<sha256sum del archivo>:<ruta absoluta con />`. Guarda el `threadId` como `Hilo Gmail:` en la ficha.
+- **Ley 2300 de 2023 (obligatoria)**: antes de CADA tanda de envíos corre `npm run f -- horario`. Si dice NO (domingo, festivo o fuera de lunes a viernes 7–19 y sábado 8–15), no envíes primeros mensajes, seguimientos, cobros ni propuestas no pedidas: déjalos listos y dilo en el reporte; salen en el siguiente "inicia día" en horario. Contestar a quien acaba de escribirnos preguntando algo sí se puede. A un mismo negocio: máximo un mensaje al día y un solo canal por semana (si se le escribió por correo, esa semana no va además por WhatsApp).
 - **WhatsApp e Instagram**: no hay envío automático; el texto y el enlace `https://wa.me/<número publicado>?text=…` van en el reporte del día.
 - Máximo 15 primeros mensajes por día; seguimientos a los 4 y 10 días, nunca más de 2. Solo canales comerciales publicados por el negocio. Siempre con la línea para no recibir más mensajes; quien pida no recibir más queda `no-contactar` para siempre.
 - Tras enviar: estado `contactado` (o `seguimiento-1`/`seguimiento-2`) y fecha en `## Mensajes` del prospecto.
@@ -77,7 +79,7 @@ portafolio-xk85.vercel.app · @desarrojoss en TikTok
 - Commits como `desarrojoss` (noreply); comprobar `git config user.email`.
 
 ## Herramientas
-- `npm run f -- <orden>`: `preguntas` · `brief [id] campo=valor…` · `ver <id>` · `cotizar <id> campo=valor…` · `propuesta <id>` (PDF) · `seguimiento <id> op=…` · `tablero` · `precios`. Sin orden muestra la ayuda.
+- `npm run f -- <orden>`: `preguntas` · `brief [id] campo=valor…` · `ver <id>` · `cotizar <id> campo=valor…` · `propuesta <id>` (PDF) · `seguimiento <id> op=…` · `tablero` · `precios` · `horario` (¿se puede enviar ahora?). Sin orden muestra la ayuda.
 - `npm run nuevo -- <id> [Nombre]`: crea el proyecto del cliente (cotización aceptada) con repo privado.
 - `npm run catalogo [-- <id>]`: estado en vivo de los proyectos y demos. `node demo.mjs <id> [local|prod]` · `status` · `stop todo`.
 - `npm run trm` · `npm test` · `npm run tipos`.

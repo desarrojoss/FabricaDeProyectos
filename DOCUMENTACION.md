@@ -38,6 +38,8 @@ Salidas: `descartado`, `no-interesado`, `no-contactar` (definitivo), cotización
 ## 4. Envíos
 Correo: el orquestador lo envía con el conector de Gmail cuando la orden de Joss lo incluye ("inicia día", "busca clientes"). Se retiene y va al reporte lo delicado: quejas, temas legales, descuentos bajo el mínimo, contratos de 3.500 UVT o más, correos que piden cosas raras. WhatsApp/Instagram: texto y enlace `wa.me` listos; no hay envío automático aprobado. Máximo 15 primeros mensajes al día, 2 seguimientos (días 4 y 10), solo canales comerciales publicados, siempre con opción de no recibir más.
 
+**Horario legal (Ley 2300 de 2023, arts. 3 y 5):** los correos comerciales solo salen lunes a viernes 7:00–19:00 y sábados 8:00–15:00, nunca domingos ni festivos. Lo controla `npm run f -- horario` (`src/lib/horario.ts`). Un solo canal por semana y máximo un mensaje al día por negocio. Fuente: https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=143903
+
 ## 5. `npm run f` (la puerta a los datos)
 | Orden | Hace |
 |---|---|
@@ -48,6 +50,7 @@ Correo: el orquestador lo envía con el conector de Gmail cuando la orden de Jos
 | `propuesta <id>` | `propuesta.html` y PDF en `clientes/<id>/` (Playwright de la raíz y Chrome) |
 | `seguimiento <id> op=…` | `entrega`, `entrega-cumplida`, `pendiente`, `pendiente-listo`, `pago`, `pago-anular`, `nota` |
 | `tablero` | Prospectos por estado y clientes por etapa con alertas y lo que falta cobrar |
+| `horario` | ¿Se pueden enviar mensajes comerciales ahora? (sale con código 2 si no) |
 | `precios` | Referencia vigente y descuento de lanzamiento actual |
 
 Usa las mismas validaciones del motor: ids sin rutas, pagos que no superan el saldo ni tienen fecha futura, pagos que se anulan y nunca se borran, archivos escritos de forma atómica.

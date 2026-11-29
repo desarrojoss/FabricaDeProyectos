@@ -14,6 +14,8 @@ Con un prospecto `investigado`, agrega a su archivo `## Mensajes` con:
 - **Seguimiento 1** (a los 4 días) y **Seguimiento 2** (a los 10 días, el último).
 Luego `Estado: mensaje-listo`.
 
+Un solo canal por negocio y por semana: si tiene correo, va por correo.
+
 ## Cómo suena
 - Como Joss: cercano, directo, colombiano neutro, cero jerga ("página", "catálogo", "agenda"; nunca "stack", "SaaS", "Next.js").
 - Arranca por algo concreto de SU negocio (de la investigación), luego el dolor, luego una frase de cómo se ve resuelto y el enlace a la demo publicada si aplica (`urlProduccion` en `demos.json`, solo si `listaParaCliente: true`).
