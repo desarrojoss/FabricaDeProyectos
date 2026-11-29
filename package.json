@@ -9,7 +9,8 @@
     "lint": "eslint",
     "catalogo": "node scripts/catalogo.ts",
     "test": "node --test src/lib/*.test.ts",
-    "demo": "node demo.mjs"
+    "demo": "node demo.mjs",
+    "panel": "next build && next start -H 127.0.0.1 -p 4000"
   },
   "dependencies": {
     "next": "16.4.5",

@@ -28,6 +28,13 @@ No te fíes de resúmenes escritos: corre `npm run catalogo` (todos) o `npm run 
 ## Comandos
 `npm run dev` → http://127.0.0.1:4000 · `npm run catalogo` · `npm test`
 
+## Panel
+`npm run panel` (compila y arranca; usar este para mostrar) o `npm run dev` → http://localhost:4000
+- `/` es interno. `/presentar` es lo único que ve un cliente: sus datos salen SOLO por `vistaCliente()` (`src/lib/presentacion.ts`, lista blanca). No pasar un `Proyecto` entero a esas páginas ni a sus componentes cliente (viajaría en el HTML).
+- No quitar `src/proxy.ts`: las órdenes encienden procesos en el PC.
+- Dentro del recuadro, iniciar sesión en un sitio publicado puede fallar (cookies de otro sitio): usar "Abrir en ventana aparte".
+- En local, las demos comparten las cookies de `localhost`: entrar a una puede cerrar la sesión de otra.
+
 ## Demos
 `node demo.mjs <id> [local|prod] [--no-abrir]` · `status` · `stop <id|todo>` · `log <id>`
 - Estado y logs en `.demos/` (gitignored). Las demos siguen encendidas al cerrar la terminal: apagarlas con `stop todo`.
@@ -35,4 +42,4 @@ No te fíes de resúmenes escritos: corre `npm run catalogo` (todos) o `npm run 
 - Para un cliente conviene `prod`: en local se ven los avisos de desarrollo de Next.
 
 ## Estado
-- 2026-11-29: **Fases 0, 1 y 2 cerradas.** Siguiente: fase 3 (Panel de demos), a la orden de Joss.
+- 2026-11-29: **Fases 0 a 3 cerradas.** Siguiente: fase 4 (Captación y precios), a la orden de Joss.

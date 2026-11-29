@@ -43,6 +43,7 @@ async function lanzar(p, modo) {
     if (!respuesta.ok) throw new Error(`${url} respondió ${respuesta.status}`);
   } else {
     if (p.variablesFaltantes.length) console.log(`⚠ Sin valor en .env.local: ${p.variablesFaltantes.join(", ")}`);
+    if (!p.instalado) console.log("Instalando dependencias (solo la primera vez)...");
     const registro = await arrancar(raiz, p);
     url = urlLocal(registro.puerto);
     if (registro.puerto !== p.puerto) console.log(`⚠ El puerto ${p.puerto} está ocupado por otro programa; uso el ${registro.puerto}.`);

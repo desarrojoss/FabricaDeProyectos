@@ -4,7 +4,8 @@ Centro de operaciones **privado** de DesarroJoss. Corre solo en local; no se des
 
 ```bash
 npm install
-npm run dev        # http://127.0.0.1:4000
+npm run panel      # panel en http://localhost:4000 (presentación en /presentar)
+npm run dev        # el mismo panel en modo desarrollo
 npm run catalogo   # estado de todos los proyectos (-- <id> para el detalle)
 npm test
 node demo.mjs ordenia        # levanta una demo (prod abre la publicada)

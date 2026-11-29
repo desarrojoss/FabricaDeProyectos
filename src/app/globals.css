@@ -1,3 +1,60 @@
-:root { color-scheme: light dark; }
-body { margin: 0; font-family: system-ui, sans-serif; }
-main { max-width: 60rem; margin: 0 auto; padding: 2rem 1rem; }
+/* Identidad DesarroJoss (marca/voz.md): fondo #08090c, texto #f0f6fc, acento cian */
+:root {
+  color-scheme: dark;
+  --fondo: #08090c; --panel: #11141a; --borde: #262d38; --texto: #f0f6fc;
+  --suave: #9aa7b5; --acento: #22d3ee; --alerta: #fbbf24; --error: #f87171;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fondo); color: var(--texto); font-family: Inter, system-ui, sans-serif; line-height: 1.5; }
+h1, h2, h3, .logo { font-family: var(--mono); line-height: 1.25; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.1rem; margin: 0; }
+h3 { font-size: 0.9rem; }
+a { color: var(--acento); }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+main { max-width: 68rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+main.ancho { max-width: 90rem; }
+.suave { color: var(--suave); }
+.grande { font-size: 1.15rem; margin: 0; }
+.cabecera { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+.cabecera h1 { margin-bottom: 0; }
+.rejilla { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); align-items: start; }
+.tarjeta { background: var(--panel); border: 1px solid var(--borde); border-radius: 0.75rem; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+.tarjeta p { margin: 0; }
+.titulo { display: flex; justify-content: space-between; gap: 0.5rem; align-items: center; }
+.estado { font-family: var(--mono); font-size: 0.8rem; border: 1px solid var(--borde); border-radius: 99px; padding: 0.15rem 0.7rem; color: var(--suave); }
+.estado.encendida { color: var(--acento); border-color: var(--acento); }
+.estado.arrancando { color: var(--alerta); border-color: var(--alerta); }
+.etiqueta { color: var(--alerta); font-size: 0.85rem; font-weight: 600; }
+.acciones { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-block: 0.25rem; }
+.control { display: contents; }
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1rem; border: 1px solid var(--borde); border-radius: 0.5rem; background: transparent; color: var(--texto); font: inherit; text-decoration: none; cursor: pointer; }
+.boton:hover { border-color: var(--acento); }
+.boton.principal { background: var(--acento); border-color: var(--acento); color: var(--fondo); font-weight: 600; }
+.boton:disabled { opacity: 0.6; cursor: progress; }
+summary { cursor: pointer; padding-block: 0.6rem; }
+dl { margin: 0; font-size: 0.9rem; overflow-wrap: anywhere; }
+dt { color: var(--suave); margin-top: 0.5rem; }
+dd { margin: 0; }
+.contenido { display: contents; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 0.78rem/1.5 var(--mono); background: var(--fondo); border: 1px solid var(--borde); border-radius: 0.5rem; padding: 0.75rem; max-height: 18rem; overflow: auto; margin: 0; }
+pre[role="alert"] { flex-basis: 100%; border-color: var(--error); color: var(--error); }
+pre.registro { max-height: 70vh; }
+.aviso { border: 1px solid var(--borde); border-left: 3px solid var(--alerta); border-radius: 0.5rem; padding: 0.75rem 1rem; margin-top: 1rem; }
+.aviso.grave { border-left-color: var(--error); }
+.marca { padding: 1rem; font-weight: 600; border-bottom: 1px solid var(--borde); }
+.logo { color: var(--acento); margin-right: 0.35rem; }
+.relato { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); margin-bottom: 1.5rem; }
+.relato section { background: var(--panel); border: 1px solid var(--borde); border-radius: 0.75rem; padding: 1.25rem; }
+.relato h2 { color: var(--acento); font-size: 0.95rem; }
+.relato p { margin-bottom: 0; }
+.hueco { margin-top: 1rem; display: flex; justify-content: center; min-width: 0; }
+.marco { overflow: hidden; border: 1px solid var(--borde); background: #fff; box-sizing: content-box; }
+.marco.celular { border: 10px solid #1c212b; border-radius: 2rem; }
+.marco.computador { border-top-width: 22px; border-radius: 0.6rem; }
+.marco iframe { border: 0; transform-origin: 0 0; display: block; }
+@media (max-width: 40rem) { .marco.celular { border-width: 5px; border-radius: 1.2rem; } }
+fieldset { border: 0; padding: 0; margin-inline: 0; min-width: 0; }
+.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+output.estado { display: inline-block; }

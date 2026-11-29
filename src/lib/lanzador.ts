@@ -1,6 +1,6 @@
 // Levanta, detiene y consulta las demos en local. Lo usan demo.mjs y (fase 3) el panel.
 // ponytail: solo Windows (PowerShell, taskkill, rundll32); es el único PC donde corre la fábrica.
-import { execFile, execFileSync, execSync, spawn } from "node:child_process";
+import { execFile, execFileSync, spawn } from "node:child_process";
 import { closeSync, existsSync, mkdirSync, openSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { connect, createServer } from "node:net";
 import { join } from "node:path";
@@ -96,22 +96,41 @@ export function entornoLimpio(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
   ) as NodeJS.ProcessEnv;
 }
 
-export function instalar(p: Proyecto) {
+/** Sin bloquear (el panel sigue respondiendo). La salida de npm queda en el log de la demo. */
+async function instalar(raiz: string, p: Proyecto) {
   const orden = existsSync(join(p.ruta, "package-lock.json")) ? "npm ci" : "npm install";
-  execSync(orden, { cwd: p.ruta, stdio: "inherit", env: entornoLimpio(process.env) });
+  const log = openSync(rutaLog(raiz, p.id), "w");
+  // shell: en Windows npm es un .cmd; la orden es fija, no lleva datos de fuera
+  const hijo = spawn(orden, { cwd: p.ruta, shell: true, windowsHide: true, stdio: ["ignore", log, log], env: entornoLimpio(process.env) });
+  closeSync(log);
+  const codigo = await new Promise((fin) => hijo.once("close", fin));
+  if (codigo !== 0) throw new Error(`Falló "${orden}" en ${p.nombre}.
+${finDelLog(raiz, p.id)}`);
 }
 
+const enCurso = new Map<string, Promise<Registro>>();
+
 /** Arranca `next dev` suelto (sigue vivo al cerrar la terminal) y no espera a que cargue. */
-export async function arrancar(raiz: string, p: Proyecto): Promise<Registro> {
+export function arrancar(raiz: string, p: Proyecto): Promise<Registro> {
+  // doble clic en el panel: la segunda petición espera a la primera en vez de abrir otro servidor
+  let pendiente = enCurso.get(p.id);
+  if (!pendiente) {
+    pendiente = lanzarServidor(raiz, p).finally(() => enCurso.delete(p.id));
+    enCurso.set(p.id, pendiente);
+  }
+  return pendiente;
+}
+
+async function lanzarServidor(raiz: string, p: Proyecto): Promise<Registro> {
   if (!p.existe) throw new Error(`No encuentro proyectos/${p.carpeta}`);
   const actual = await situacion(raiz, p);
   if (actual.estado !== "apagada") return { pid: actual.pid, puerto: actual.puerto, inicio: actual.inicio };
 
   const next = join(p.ruta, "node_modules", "next", "dist", "bin", "next");
-  if (!existsSync(next)) instalar(p);
+  mkdirSync(carpeta(raiz), { recursive: true });
+  if (!existsSync(next)) await instalar(raiz, p);
 
   const puerto = await elegirPuerto(p.puerto);
-  mkdirSync(carpeta(raiz), { recursive: true });
   const log = openSync(rutaLog(raiz, p.id), "w");
   const hijo = spawn(process.execPath, [next, "dev", "-H", "127.0.0.1", "-p", String(puerto)], {
     cwd: p.ruta,
