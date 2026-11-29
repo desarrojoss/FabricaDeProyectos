@@ -18,6 +18,6 @@ Luego `Estado: mensaje-listo`.
 - Como Joss: cercano, directo, colombiano neutro, cero jerga ("página", "catálogo", "agenda"; nunca "stack", "SaaS", "Next.js").
 - Arranca por algo concreto de SU negocio (de la investigación), luego el dolor, luego una frase de cómo se ve resuelto y el enlace a la demo publicada si aplica (`urlProduccion` en `demos.json`, solo si `listaParaCliente: true`).
 - Pide algo pequeño: "¿te muestro en 10 minutos cómo se vería con tus productos?". Nunca precio en el primer mensaje.
-- Máximo 90 palabras. Firma: Joss · DesarroJoss.
+- Máximo 90 palabras, sin contar la firma de marca DesarroJoss (la de «Envíos» en `CLAUDE.md`).
 - Siempre al final: "Si no te interesa, me dices y no te vuelvo a escribir." (obligatorio).
 - Nada de urgencias falsas, promesas de resultados ni datos inventados.
