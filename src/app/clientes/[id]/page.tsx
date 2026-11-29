@@ -34,6 +34,9 @@ export default async function Cliente({ params }: { readonly params: Promise<{ i
       <div className="acciones">
         <Link className="boton" href={`/clientes/${ficha.id}/editar`}>Editar brief</Link>
         {cotizacion && <Link className="boton principal" href={`/clientes/${ficha.id}/propuesta`}>Ver propuesta (PDF)</Link>}
+        {(cotizacion?.estado === "aceptada" || cotizacion?.estado === "entregada") && (
+          <Link className="boton principal" href={`/clientes/${ficha.id}/proyecto`}>Proyecto</Link>
+        )}
       </div>
       <details>
         <summary>Ver el brief completo</summary>

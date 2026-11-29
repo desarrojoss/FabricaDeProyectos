@@ -11,7 +11,7 @@ export function BotonDemo({ id, encendida }: { readonly id: string; readonly enc
       <button type="submit" className={encendida ? "boton" : "boton principal"} disabled={ocupado}>
         {texto[ocupado ? 1 : 0]}
       </button>
-      {resultado.error && <pre role="alert">{resultado.error}</pre>}
+      {resultado.error && !ocupado && <pre role="alert">{resultado.error}</pre>}
     </form>
   );
 }

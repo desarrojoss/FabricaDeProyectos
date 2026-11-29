@@ -2,6 +2,7 @@
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { DatoInvalido, guardarBrief, guardarCotizacion } from "@/lib/clientes";
+import { generar, publicar } from "@/lib/generador";
 
 export type Resultado = { error?: string; guardado?: number };
 
@@ -27,6 +28,36 @@ export async function enviarCotizacion(_previo: Resultado, datos: FormData): Pro
     guardarCotizacion(process.cwd(), String(datos.get("id")), datos);
   } catch (error) {
     return { error: mensaje(error) };
+  }
+  refresh();
+  return { guardado: Date.now() };
+}
+
+export async function crearProyecto(_previo: Resultado, datos: FormData): Promise<Resultado> {
+  const id = String(datos.get("id"));
+  try {
+    await generar(
+      process.cwd(),
+      id,
+      { nombre: String(datos.get("nombre") ?? "").trim(), modulos: datos.getAll("modulos").map(String), github: datos.get("github") === "si" },
+      undefined,
+      (paso) => console.log(`[generador ${id}] ${paso}`),
+    );
+  } catch (error) {
+    console.error(error);
+    // aquí el detalle sí sirve: dice qué paso falló
+    return { error: error instanceof Error ? error.message.slice(0, 1500) : "No se pudo crear." };
+  }
+  refresh();
+  return { guardado: Date.now() };
+}
+
+export async function subirAGithub(_previo: Resultado, datos: FormData): Promise<Resultado> {
+  try {
+    await publicar(process.cwd(), String(datos.get("id")));
+  } catch (error) {
+    console.error(error);
+    return { error: error instanceof Error ? error.message.slice(0, 1500) : "No se pudo subir." };
   }
   refresh();
   return { guardado: Date.now() };

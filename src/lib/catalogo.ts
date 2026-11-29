@@ -129,6 +129,18 @@ export function validar(demos: Demo[]): string[] {
   return errores;
 }
 
+function carpetasDeClientes(raizFabrica: string): string[] {
+  const base = join(raizFabrica, "clientes");
+  if (!existsSync(base)) return [];
+  return readdirSync(base).flatMap((id) => {
+    try {
+      return JSON.parse(leer(join(base, id, "proyecto.json")) ?? "null")?.carpeta ?? [];
+    } catch {
+      return [];
+    }
+  });
+}
+
 export function leerCatalogo(raizFabrica = process.cwd()) {
   const carpetaProyectos = join(raizFabrica, "..");
   const demos: Demo[] = JSON.parse(readFileSync(join(raizFabrica, "demos.json"), "utf8"));
@@ -136,7 +148,8 @@ export function leerCatalogo(raizFabrica = process.cwd()) {
   const proyectos = demos.map((d) => inspeccionar(d, carpetaProyectos));
 
   const avisos: string[] = [];
-  const registradas = new Set(demos.map((d) => d.carpeta));
+  // los proyectos de clientes no son demos: no van en demos.json
+  const registradas = new Set([...demos.map((d) => d.carpeta), ...carpetasDeClientes(raizFabrica)]);
   for (const e of readdirSync(carpetaProyectos, { withFileTypes: true }))
     if (e.isDirectory() && e.name !== PROPIA && !registradas.has(e.name))
       avisos.push(`La carpeta proyectos/${e.name} no está en demos.json`);

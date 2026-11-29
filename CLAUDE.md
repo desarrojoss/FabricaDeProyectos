@@ -41,6 +41,13 @@ No te fíes de resúmenes escritos: corre `npm run catalogo` (todos) o `npm run 
 - Cambiar preguntas, textos de la propuesta o fases: `src/lib/trabajos.ts` (lenguaje simple; lo lee el cliente).
 - **"Actualiza los precios de la fábrica"**: buscar en la web precios vigentes en Colombia para los 5 tipos, actualizar `mercado`, `mantenimientoMes`, `base`, `fuentes` y `fecha` en `precios/referencia.json`, correr `npm run trm` y `npm test`, y decirle a Joss qué cambió. No inventar cifras. Mínimos, descuentos y ajustes por cliente solo cambian si Joss lo pide.
 
+## Generador
+`src/lib/generador.ts` + `plantillas/`. Nunca escribe sobre una carpeta o repo existente; si algo falla antes del commit, borra solo la carpeta que él creó.
+- Al repo del cliente pasan SOLO nombre del negocio, problema, objetivo y alcance (`documentos()`); no añadir contacto, precio, presupuesto ni notas.
+- Texto del cliente nunca dentro del código: va como JSON en `src/lib/proyecto.ts`.
+- `plantillas/` queda fuera del lint y del tsc de la fábrica: si la cambias, genera un proyecto de verdad y compílalo (las pruebas usan npm/git/gh de mentira). Versiones fijas en `generador.ts`.
+- Los proyectos de clientes quedan en `clientes/<id>/proyecto.json`; no van en `demos.json`.
+
 ## Demos
 `node demo.mjs <id> [local|prod] [--no-abrir]` · `status` · `stop <id|todo>` · `log <id>`
 - Estado y logs en `.demos/` (gitignored). Las demos siguen encendidas al cerrar la terminal: apagarlas con `stop todo`.
@@ -48,4 +55,4 @@ No te fíes de resúmenes escritos: corre `npm run catalogo` (todos) o `npm run 
 - Para un cliente conviene `prod`: en local se ven los avisos de desarrollo de Next.
 
 ## Estado
-- 2026-11-29: **Fases 0 a 4 cerradas.** Siguiente: fase 5 (Generador), a la orden de Joss.
+- 2026-11-29: **Fases 0 a 5 cerradas.** Siguiente: fase 6 (Tablero de clientes), a la orden de Joss.

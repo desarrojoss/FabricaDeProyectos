@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // son archivos de los proyectos que se generan, se revisan allá
+    "plantillas/**",
   ]),
 ]);
 

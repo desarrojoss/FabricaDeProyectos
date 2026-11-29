@@ -75,7 +75,7 @@ export function FormularioBrief({ tipo, id, brief }: Props) {
       </fieldset>
       {parrafo("notas", "Notas internas", "Nunca salen en la propuesta.", 3000)}
 
-      {resultado.error && <p role="alert" className="error">{resultado.error}</p>}
+      {resultado.error && !ocupado && <p role="alert" className="error">{resultado.error}</p>}
       <button type="submit" className="boton principal" disabled={ocupado}>{ocupado ? "Guardando…" : "Guardar brief"}</button>
     </form>
   );

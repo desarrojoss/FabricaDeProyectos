@@ -107,7 +107,7 @@ export function FormularioCotizacion({ id, cotizacion: c, sugerencia, estados, m
         )}
       </div>
 
-      {resultado.error && <p role="alert" className="error">{resultado.error}</p>}
+      {resultado.error && !ocupado && <p role="alert" className="error">{resultado.error}</p>}
       <div className="acciones">
         <button type="submit" className="boton principal" disabled={ocupado}>{ocupado ? "Guardando…" : "Guardar cotización"}</button>
         {resultado.guardado && !ocupado && !resultado.error && <output className="suave">Cotización guardada.</output>}

@@ -1,0 +1,13 @@
+/node_modules
+/.next/
+/out/
+/coverage
+*.pem
+*.log
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+
+# credenciales: nunca en git
+.env*
+!.env*.example
