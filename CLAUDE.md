@@ -18,7 +18,7 @@ Cuando Joss escribe **"inicia día"**, esa orden ES su autorización para enviar
 5. **Proyectos con anticipo registrado** → `project-manager` → `desarrollador` ⇄ `qa` hasta cerrar la siguiente fase de cada uno; envía al cliente su reporte de avance.
 6. **Cobros** → `finanzas`: envía recordatorios de saldos y mantenimientos vencidos (uno por semana como máximo por cliente).
 7. **Seguimientos** de prospectos sin respuesta: el seguimiento 1 a los 4 días y el 2 a los 10 días del primer correo. Envíalos.
-8. **Clientes nuevos**: completa hasta 15 primeros correos del día: `explorador-de-mercado` (si no hay plan de mercado de los últimos 7 días) → `cazador` → `investigador` (en paralelo) → `redactor-de-contacto` → envía. Solo prospectos con correo publicado; los que solo tienen WhatsApp/Instagram quedan con `Estado: mensaje-listo` y sus enlaces `wa.me` en el reporte.
+8. **Clientes nuevos**: completa hasta 15 primeros correos del día: `explorador-de-mercado` (si no hay plan de mercado de los últimos 7 días) → `cazador` → `investigador` (en paralelo) → `redactor-de-contacto` → envía. Solo prospectos con correo publicado; los que solo tienen WhatsApp o Instagram se manejan como dice «Envíos».
 9. **Cada 2 semanas** `analista-de-resultados`; **cada mes** `investigador-de-precios`.
 10. **Diario**: escribe `clientes/_diario/AAAA-MM-DD.md` (qué se envió y a quién, respuestas, propuestas, avances, cobros, lo retenido y por qué) y dale a Joss el reporte: correos enviados, respuestas, propuestas, proyectos avanzados, dinero por cobrar, y solo si hace falta, lo único que necesita de él.
 
@@ -63,7 +63,9 @@ portafolio-xk85.vercel.app · @desarrojoss en TikTok
 ```
 - **PDF adjunto**: `attachments` con `content` = `sha256:<sha256sum del archivo>:<ruta absoluta con />`. Guarda el `threadId` como `Hilo Gmail:` en la ficha.
 - **Ley 2300 de 2023 (obligatoria)**: antes de CADA tanda de envíos corre `npm run f -- horario`. Si dice NO (domingo, festivo o fuera de lunes a viernes 7–19 y sábado 8–15), no envíes primeros mensajes, seguimientos, cobros ni propuestas no pedidas: déjalos listos y dilo en el reporte; salen en el siguiente "inicia día" en horario. Contestar a quien acaba de escribirnos preguntando algo sí se puede. A un mismo negocio: máximo un mensaje al día y un solo canal por semana (si se le escribió por correo, esa semana no va además por WhatsApp).
-- **WhatsApp e Instagram**: no hay envío automático; el texto y el enlace `https://wa.me/<número publicado>?text=…` van en el reporte del día.
+- **Todo correo** dice que se puede responder ahí mismo ("Puedes responderme a este mismo correo.").
+- **WhatsApp** (autorizado por Joss, 2026-11-29): a los prospectos que solo tienen WhatsApp publicado se les escribe desde el WhatsApp de Joss, ya abierto en Chrome (`claude-in-chrome`, `https://web.whatsapp.com/send?phone=<número>&text=<mensaje codificado>`), en horario legal y máximo 5 por día (WhatsApp bloquea los envíos masivos). Antes de enviar, comprobar que el número y el texto en pantalla son los de la ficha. Abrir solo esos chats y el propio; no leer los demás. Sus respuestas se revisan solo en esos chats. Si Chrome o la sesión no están, queda para el reporte.
+- **Instagram**: no se escribe a nadie por Instagram. Al chat propio de Joss en WhatsApp (el marcado «(Tú)») se le manda el usuario de Instagram con su enlace y el mensaje listo para copiar.
 - Máximo 15 primeros mensajes por día; seguimientos a los 4 y 10 días, nunca más de 2. Solo canales comerciales publicados por el negocio. Siempre con la línea para no recibir más mensajes; quien pida no recibir más queda `no-contactar` para siempre.
 - Tras enviar: estado `contactado` (o `seguimiento-1`/`seguimiento-2`) y fecha en `## Mensajes` del prospecto.
 
