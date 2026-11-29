@@ -10,7 +10,8 @@
     "catalogo": "node scripts/catalogo.ts",
     "test": "node --test src/lib/*.test.ts",
     "demo": "node demo.mjs",
-    "panel": "next build && next start -H 127.0.0.1 -p 4000"
+    "panel": "next build && next start -H 127.0.0.1 -p 4000",
+    "trm": "node scripts/trm.ts"
   },
   "dependencies": {
     "next": "16.4.5",

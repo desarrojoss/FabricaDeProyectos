@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { connection } from "next/server";
 import { BotonDemo } from "@/components/boton-demo";
+import { Menu } from "@/components/menu";
 import { Refrescar } from "@/components/refrescar";
 import { leerCatalogo } from "@/lib/catalogo";
 import { situacion } from "@/lib/lanzador";
@@ -15,12 +16,12 @@ export default async function Panel() {
   return (
     <main>
       <Refrescar />
+      <Menu />
       <header className="cabecera">
         <div>
           <h1>Fábrica de Proyectos</h1>
           <p className="suave">Panel privado. No lo muestres a clientes: para eso está el modo presentación.</p>
         </div>
-        <Link className="boton principal" href="/presentar">Modo presentación</Link>
       </header>
 
       {errores.length > 0 && (

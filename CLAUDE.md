@@ -35,6 +35,12 @@ No te fíes de resúmenes escritos: corre `npm run catalogo` (todos) o `npm run 
 - Dentro del recuadro, iniciar sesión en un sitio publicado puede fallar (cookies de otro sitio): usar "Abrir en ventana aparte".
 - En local, las demos comparten las cookies de `localhost`: entrar a una puede cerrar la sesión de otra.
 
+## Clientes y precios
+- `clientes/` es de datos reales: no leerlos si la tarea no lo pide, nunca copiarlos a código, pruebas, commits ni chats externos. Las pruebas usan carpetas temporales.
+- La propuesta sale SOLO por `propuestaPara()` (`src/lib/propuesta.ts`, lista blanca).
+- Cambiar preguntas, textos de la propuesta o fases: `src/lib/trabajos.ts` (lenguaje simple; lo lee el cliente).
+- **"Actualiza los precios de la fábrica"**: buscar en la web precios vigentes en Colombia para los 5 tipos, actualizar `mercado`, `mantenimientoMes`, `base`, `fuentes` y `fecha` en `precios/referencia.json`, correr `npm run trm` y `npm test`, y decirle a Joss qué cambió. No inventar cifras. Mínimos, descuentos y ajustes por cliente solo cambian si Joss lo pide.
+
 ## Demos
 `node demo.mjs <id> [local|prod] [--no-abrir]` · `status` · `stop <id|todo>` · `log <id>`
 - Estado y logs en `.demos/` (gitignored). Las demos siguen encendidas al cerrar la terminal: apagarlas con `stop todo`.
@@ -42,4 +48,4 @@ No te fíes de resúmenes escritos: corre `npm run catalogo` (todos) o `npm run 
 - Para un cliente conviene `prod`: en local se ven los avisos de desarrollo de Next.
 
 ## Estado
-- 2026-11-29: **Fases 0 a 3 cerradas.** Siguiente: fase 4 (Captación y precios), a la orden de Joss.
+- 2026-11-29: **Fases 0 a 4 cerradas.** Siguiente: fase 5 (Generador), a la orden de Joss.

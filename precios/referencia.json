@@ -1,0 +1,82 @@
+{
+  "fecha": "2026-11-29",
+  "advertencia": "Rangos publicados en su mayoría por empresas que venden el servicio (agencias y proveedores), no son una medición del mercado. Los mínimos y los ajustes por tipo de cliente son criterio propio, no salen de las fuentes.",
+  "trm": { "copPorUsd": 3498.46, "vigencia": "2026-11-28", "fuente": "https://www.datos.gov.co/resource/32sa-8pi3.json" },
+  "descuentos": [
+    { "desdeEntregados": 0, "porcentaje": 30 },
+    { "desdeEntregados": 3, "porcentaje": 20 },
+    { "desdeEntregados": 8, "porcentaje": 10 }
+  ],
+  "proyectosEntregadosAntes": 0,
+  "recargoUrgente": 1.2,
+  "clientes": {
+    "persona": 0.85,
+    "pequeno": 1,
+    "pyme": 1.2,
+    "empresa": 1.5
+  },
+  "trabajos": {
+    "web": {
+      "mercado": [1000000, 8000000],
+      "minimo": 600000,
+      "mantenimientoMes": 220000,
+      "semanas": [1, 6],
+      "base": "Página de una sola pantalla COP 1 a 3 millones; sitio de empresa COP 2,5 a 8 millones. Mantenimiento de sitio informativo COP 150.000 a 300.000 al mes.",
+      "fuentes": [
+        "https://novuxstudio.com/diseno-y-desarrollo-web/cuanto-cuesta-una-pagina-web/",
+        "https://agenciadigitalamd.com/diseno-web/comparativa-precios-diseno-web-bogota/",
+        "https://labgeeks.com.co/cuanto-cuesta-una-pagina-web-en-colombia/",
+        "https://cangrejodigital.com/diseno-web/costo-mantenimiento-web-colombia/"
+      ]
+    },
+    "tienda": {
+      "mercado": [3000000, 15000000],
+      "minimo": 1500000,
+      "mantenimientoMes": 400000,
+      "semanas": [3, 10],
+      "base": "Tienda básica COP 3 a 7 millones; con catálogo grande o integraciones hasta COP 15 millones o más. Mantenimiento desde COP 400.000 al mes.",
+      "fuentes": [
+        "https://cangrejodigital.com/diseno-web/cuanto-cuesta-pagina-web-colombia/",
+        "https://marketingcpe.com.co/blog/disenoweb/cuanto-cuesta-hacer-una-pagina-web-en-colombia/",
+        "https://cangrejodigital.com/diseno-web/costo-mantenimiento-web-colombia/"
+      ]
+    },
+    "reservas": {
+      "mercado": [2500000, 12000000],
+      "minimo": 1500000,
+      "mantenimientoMes": 400000,
+      "semanas": [3, 10],
+      "base": "Sitio con reservas COP 2,5 a 7 millones; sistema a medida con agenda COP 5 a 12 millones (6 a 12 semanas).",
+      "fuentes": [
+        "https://devmerk.com/blog/cuanto-cuesta-un-software-a-medida-en-colombia",
+        "https://elcreativoweb.com/desarrollo-de-software/costos-de-desarrollo-web-en-colombia/",
+        "https://cangrejodigital.com/diseno-web/costo-mantenimiento-web-colombia/"
+      ]
+    },
+    "automatizacion": {
+      "mercado": [2000000, 12000000],
+      "minimo": 900000,
+      "mantenimientoMes": 400000,
+      "semanas": [1, 8],
+      "base": "Paquete básico desde COP 1,9 millones; proyecto puntual desde COP 3 millones; proceso interno COP 5 a 20 millones. Es el rango con datos más dispersos: revisar cada caso.",
+      "fuentes": [
+        "https://www.kytcode.lat/blog/cuanto-cuesta-automatizar-procesos-ia-colombia",
+        "https://sense-digital.co/blog/posts/2026-04-14-automatizacion-ia-pymes-colombia.html",
+        "https://geniusbin.com/automatizacion-de-procesos-y-software-a-medida-para-pymes-en-colombia/"
+      ]
+    },
+    "ia": {
+      "mercado": [800000, 4500000],
+      "minimo": 600000,
+      "mantenimientoMes": 300000,
+      "semanas": [1, 5],
+      "base": "Asistente básico de WhatsApp COP 0,5 a 1,5 millones; asistente conectado a la agenda o a otros sistemas COP 1,5 a 4 millones. Mensualidades publicadas entre COP 150.000 y 700.000.",
+      "fuentes": [
+        "http://semillasdigitales.com/blog/automatizacion-ia-empresas-colombia.html",
+        "https://orionai.com.co/servicios/automatizacion/agente-ia-whatsapp/",
+        "https://digitalicon.com.co/blog/precio-agente-ia-whatsapp-colombia/",
+        "https://botiffy.com/blog-costo-chatbot-whatsapp-colombia.html"
+      ]
+    }
+  }
+}
