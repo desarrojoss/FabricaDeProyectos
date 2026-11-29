@@ -17,4 +17,4 @@ node demo.mjs stop todo
 
 Los clientes se guardan en `clientes/` (solo en este PC, sin copia en git).
 
-Plan: [SPEC.md](SPEC.md) · Reglas y estado: [CLAUDE.md](CLAUDE.md)
+Todo explicado en [DOCUMENTACION.md](DOCUMENTACION.md) · Plan: [SPEC.md](SPEC.md) · Reglas: [CLAUDE.md](CLAUDE.md)

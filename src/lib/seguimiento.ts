@@ -130,6 +130,11 @@ export function resumir(ficha: Ficha, s: Seguimiento, avance: Avance | null, hoy
     if (!s.entrega) alerta("No tiene próxima entrega definida.");
   }
   if (etapa === "entregado" && saldo > 0) alerta(`Entregado con saldo pendiente: ${dinero(saldo, moneda)}.`, true);
+  if (etapa === "entregado") {
+    const sinMarcar = avance?.vendido.filter((v) => !v.hecha).length ?? 0;
+    if (hechas < total || sinMarcar > 0)
+      alerta(`Marcado como entregado, pero su SPEC.md tiene ${total - hechas} fase(s) y ${sinMarcar} punto(s) vendido(s) sin marcar.`);
+  }
   if (aprobado && pagado > precio) alerta("Lo pagado supera el precio de la cotización: revisa.", true);
   if (aprobado && avance && !avance.existe) alerta(`No encuentro la carpeta proyectos/${avance.carpeta}.`, true);
   else if (etapa === "desarrollo" && avance && total === 0) alerta("No pude leer las fases en su SPEC.md.", true);

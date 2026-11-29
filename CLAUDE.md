@@ -2,7 +2,7 @@
 
 # Fábrica de Proyectos — contexto
 
-Responde en español. Lee primero [SPEC.md](SPEC.md) (alcance y fases).
+Responde en español. **Lee primero [DOCUMENTACION.md](DOCUMENTACION.md)** (referencia completa; manda sobre los demás `.md`). Aquí van las reglas.
 
 ## Siempre leer de la raíz de DesarroJoss (no copiar aquí)
 - `../../CLAUDE.md`: reglas generales y estado de proyectos.
@@ -60,4 +60,4 @@ No te fíes de resúmenes escritos: corre `npm run catalogo` (todos) o `npm run 
 - Para un cliente conviene `prod`: en local se ven los avisos de desarrollo de Next.
 
 ## Estado
-- 2026-11-29: **Fases 0 a 6 cerradas.** Siguiente: fase 7 (Cierre), a la orden de Joss.
+- 2026-11-29: **Versión 1 completa (fases 0 a 7).** Cambios nuevos solo cuando Joss los pida; al hacerlos, actualizar DOCUMENTACION.md.

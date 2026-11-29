@@ -159,6 +159,20 @@ test("el avance se lee en vivo del proyecto", () =>
     assert.match(resumen().alertas.map((a) => a.texto).join(), /marca la cotización como «Entregada»/);
   }));
 
+test("avisa si se marca como entregado con fases o cosas vendidas sin cerrar", () =>
+  conRaiz((raiz) => {
+    const ficha = leerFicha(raiz, cliente(raiz, "entregada"))!;
+    const avance = (hechas: boolean[], vendido: boolean[]) => ({
+      carpeta: "Demo", existe: true, repo: null, creado: HOY, estado: null,
+      fases: hechas.map((hecha) => ({ hecha, texto: "f" })),
+      vendido: vendido.map((hecha) => ({ hecha, texto: "v" })),
+    });
+    const textos = (a: ReturnType<typeof avance>) => resumir(ficha, leerSeguimiento(raiz, ficha.id), a, HOY).alertas.map((x) => x.texto).join(" | ");
+    assert.match(textos(avance([true, false], [false, false])), /1 fase\(s\) y 2 punto\(s\)/);
+    assert.match(textos(avance([true], [false])), /0 fase\(s\) y 1 punto/);
+    assert.doesNotMatch(textos(avance([true, true], [true])), /sin marcar/);
+  }));
+
 test("tablero: suma lo que falta por cobrar por moneda y pone primero lo grave", () =>
   conRaiz((raiz) => {
     const alDia = cliente(raiz);
