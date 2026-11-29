@@ -6,7 +6,9 @@
     "dev": "next dev -H 127.0.0.1 -p 4000",
     "build": "next build",
     "start": "next start -H 127.0.0.1 -p 4000",
-    "lint": "eslint"
+    "lint": "eslint",
+    "catalogo": "node scripts/catalogo.ts",
+    "test": "node --test src/lib/*.test.ts"
   },
   "dependencies": {
     "next": "16.4.5",
@@ -20,5 +22,6 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.5",
     "typescript": "^5"
-  }
+  },
+  "type": "module"
 }

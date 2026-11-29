@@ -18,8 +18,15 @@ Responde en español. Lee primero [SPEC.md](SPEC.md) (alcance y fases).
 - Commits como `desarrojoss` (noreply); comprobar `git config user.email`.
 - Next.js 16: leer `node_modules/next/dist/docs/` antes de usar APIs (ver AGENTS.md).
 
+## Cómo saber el estado de todo
+No te fíes de resúmenes escritos: corre `npm run catalogo` (todos) o `npm run catalogo -- <id>` (rutas, cuentas y estado en vivo de uno). `--json` para procesarlo.
+- Proyecto nuevo o cambio de URL, puerto, rutas o cuentas → editar `demos.json` y correr `npm test`.
+- Los textos `problema`, `solucion` y `paraQuien` los lee el cliente: lenguaje simple, sin jerga.
+- `listaParaCliente: false` exige explicar el motivo en `nota`.
+- La marca se lee con `leerMarca()` (`src/lib/catalogo.ts`).
+
 ## Comandos
-`npm run dev` → http://127.0.0.1:4000
+`npm run dev` → http://127.0.0.1:4000 · `npm run catalogo` · `npm test`
 
 ## Estado
-- 2026-11-29: **Fase 0 cerrada.** Siguiente: fase 1 (Cerebro), a la orden de Joss.
+- 2026-11-29: **Fases 0 y 1 cerradas.** Siguiente: fase 2 (Lanzador), a la orden de Joss.

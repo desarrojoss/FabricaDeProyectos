@@ -1,0 +1,83 @@
+[
+  {
+    "id": "ordenia",
+    "nombre": "Ordenia",
+    "carpeta": "Ordenia",
+    "tipo": "demo",
+    "listaParaCliente": true,
+    "nota": "",
+    "problema": "Los pedidos llegan sueltos por WhatsApp: mandas fotos, respondes lo mismo una y otra vez, sumas a mano y algo se te escapa.",
+    "solucion": "Tu cliente mira el catálogo, elige y te envía el pedido ya armado por WhatsApp. Tú lo ves ordenado y sabes en qué va cada uno.",
+    "paraQuien": "Negocios que venden por chat con fotos de sus productos: ropa, calzado, accesorios y similares.",
+    "urlProduccion": "https://ordenia-six.vercel.app",
+    "repo": "https://github.com/desarrojoss/Ordenia",
+    "repoPublico": false,
+    "puerto": 4001,
+    "rutas": [
+      { "nombre": "Tienda (lo que ve el comprador)", "ruta": "/" },
+      { "nombre": "Panel del dueño", "ruta": "/admin/login" }
+    ],
+    "cuentas": [
+      {
+        "rol": "Dueño de la tienda de prueba",
+        "usuario": "demo@ordenia.app",
+        "como": "La clave se muestra en la pantalla de entrada. La demo se reinicia cada noche."
+      }
+    ]
+  },
+  {
+    "id": "agendia",
+    "nombre": "Agendia",
+    "carpeta": "Agendia",
+    "tipo": "demo",
+    "listaParaCliente": false,
+    "nota": "En construcción: todavía no está terminada ni tiene el negocio de ejemplo para mostrar (ver su estado).",
+    "problema": "Pierdes citas por responder tarde, se te cruzan horarios y hay gente que no llega.",
+    "solucion": "Tus clientes reservan solos desde el celular, a cualquier hora, y solo ven las horas que de verdad están libres.",
+    "paraQuien": "Negocios que trabajan con citas: barberías, salones, consultorios, entrenadores, tutores y estudios de fotos.",
+    "urlProduccion": "https://agendia-phi.vercel.app",
+    "repo": "https://github.com/desarrojoss/Agendia",
+    "repoPublico": true,
+    "puerto": 4002,
+    "rutas": [
+      { "nombre": "Inicio", "ruta": "/" },
+      { "nombre": "Registrar un negocio", "ruta": "/registro" },
+      { "nombre": "Entrada del dueño", "ruta": "/login" }
+    ],
+    "cuentas": []
+  },
+  {
+    "id": "quotia",
+    "nombre": "Quotia",
+    "carpeta": "Quotia",
+    "tipo": "demo",
+    "listaParaCliente": true,
+    "nota": "No tiene usuario de prueba: para mostrarlo por dentro debe entrar Joss. El pago funciona en modo de prueba.",
+    "problema": "Armas cada cotización a mano, mandas enlaces de pago sueltos y pierdes la cuenta de quién ya pagó.",
+    "solucion": "Llenas los datos una vez y obtienes un documento profesional y un enlace de pago; ves en un solo lugar lo cobrado y lo pendiente.",
+    "paraQuien": "Profesionales independientes y negocios pequeños que cotizan antes de vender.",
+    "urlProduccion": "https://quotia-nu.vercel.app",
+    "repo": "https://github.com/desarrojoss/Quotia",
+    "repoPublico": true,
+    "puerto": 4003,
+    "rutas": [{ "nombre": "Entrada", "ruta": "/" }],
+    "cuentas": []
+  },
+  {
+    "id": "portafolio",
+    "nombre": "Portafolio DesarroJoss",
+    "carpeta": "Portafolio",
+    "tipo": "portafolio",
+    "listaParaCliente": true,
+    "nota": "",
+    "problema": "Antes de contratar, un cliente quiere ver qué se ha construido.",
+    "solucion": "Una sola página con los proyectos y las formas de contacto.",
+    "paraQuien": "Personas y empresas que están evaluando trabajar con DesarroJoss.",
+    "urlProduccion": "https://portafolio-xk85.vercel.app",
+    "repo": "https://github.com/desarrojoss/Portafolio",
+    "repoPublico": true,
+    "puerto": 4004,
+    "rutas": [{ "nombre": "Inicio", "ruta": "/" }],
+    "cuentas": []
+  }
+]
