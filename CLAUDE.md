@@ -28,5 +28,11 @@ No te fíes de resúmenes escritos: corre `npm run catalogo` (todos) o `npm run 
 ## Comandos
 `npm run dev` → http://127.0.0.1:4000 · `npm run catalogo` · `npm test`
 
+## Demos
+`node demo.mjs <id> [local|prod] [--no-abrir]` · `status` · `stop <id|todo>` · `log <id>`
+- Estado y logs en `.demos/` (gitignored). Las demos siguen encendidas al cerrar la terminal: apagarlas con `stop todo`.
+- **Local usa los mismos datos que producción** (mismo Firebase): no crear datos de prueba que no se vayan a borrar.
+- Para un cliente conviene `prod`: en local se ven los avisos de desarrollo de Next.
+
 ## Estado
-- 2026-11-29: **Fases 0 y 1 cerradas.** Siguiente: fase 2 (Lanzador), a la orden de Joss.
+- 2026-11-29: **Fases 0, 1 y 2 cerradas.** Siguiente: fase 3 (Panel de demos), a la orden de Joss.

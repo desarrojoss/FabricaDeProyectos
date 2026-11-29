@@ -43,3 +43,6 @@ next-env.d.ts
 # datos de clientes: solo en este PC, nunca en git
 /clientes/
 !.env.local.example
+
+# registros y logs de las demos encendidas
+/.demos/
