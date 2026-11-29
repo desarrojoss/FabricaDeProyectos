@@ -63,7 +63,7 @@ export const aId = (texto: string) =>
 export const leerReferencia = (raiz: string): Referencia => JSON.parse(readFileSync(join(raiz, "precios", "referencia.json"), "utf8"));
 
 /** Escribe a un temporal y renombra: un corte a medias no deja el archivo roto. */
-function guardar(ruta: string, contenido: string) {
+export function guardar(ruta: string, contenido: string) {
   writeFileSync(`${ruta}.tmp`, contenido);
   renameSync(`${ruta}.tmp`, ruta);
 }
@@ -236,6 +236,11 @@ export function guardarCotizacion(raiz: string, id: string, datos: FormData, hoy
   const desde = Math.round(numero("semanasDesde", "Semanas (desde)", 1));
   const hasta = Math.round(numero("semanasHasta", "Semanas (hasta)", 1));
   if (hasta < desde) throw new DatoInvalido("Las semanas \"hasta\" no pueden ser menos que \"desde\".");
+
+  // los pagos quedan en la moneda acordada: cambiarla descuadraría las cuentas
+  const seguimiento = leerJson<{ pagos?: { moneda: string; anulado: string | null }[] }>(join(carpetaClientes(raiz), id, "seguimiento.json"));
+  const otra = seguimiento?.pagos?.find((p) => !p.anulado && p.moneda !== moneda);
+  if (otra) throw new DatoInvalido(`No puedes pasar a ${moneda}: ya hay pagos en ${otra.moneda}. Anula esos pagos primero.`);
 
   const anterior = ficha.cotizacion;
   const precio = Math.round(numero("precio", "Precio", 1));

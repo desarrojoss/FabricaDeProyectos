@@ -48,6 +48,11 @@ No te fíes de resúmenes escritos: corre `npm run catalogo` (todos) o `npm run 
 - `plantillas/` queda fuera del lint y del tsc de la fábrica: si la cambias, genera un proyecto de verdad y compílalo (las pruebas usan npm/git/gh de mentira). Versiones fijas en `generador.ts`.
 - Los proyectos de clientes quedan en `clientes/<id>/proyecto.json`; no van en `demos.json`.
 
+## Tablero y seguimiento
+- `src/lib/seguimiento.ts`. El avance NO se guarda en la fábrica: sale de las casillas `- [ ] **N. Título**` de «## Fases» y `- [ ] …` de «## Lo que se vendió» en el `SPEC.md` del proyecto. **Al cerrar una fase de un cliente, marcar `[x]` allí** (y las casillas vendidas que queden funcionando), sin cambiar el formato.
+- `seguimiento.json` solo se escribe con `cambiar()`. Los pagos no se borran. No editarlo a mano ni registrar pagos sin que Joss lo diga.
+- "¿Cómo van mis clientes?" → `leerTablero(raiz)`; es información privada.
+
 ## Demos
 `node demo.mjs <id> [local|prod] [--no-abrir]` · `status` · `stop <id|todo>` · `log <id>`
 - Estado y logs en `.demos/` (gitignored). Las demos siguen encendidas al cerrar la terminal: apagarlas con `stop todo`.
@@ -55,4 +60,4 @@ No te fíes de resúmenes escritos: corre `npm run catalogo` (todos) o `npm run 
 - Para un cliente conviene `prod`: en local se ven los avisos de desarrollo de Next.
 
 ## Estado
-- 2026-11-29: **Fases 0 a 5 cerradas.** Siguiente: fase 6 (Tablero de clientes), a la orden de Joss.
+- 2026-11-29: **Fases 0 a 6 cerradas.** Siguiente: fase 7 (Cierre), a la orden de Joss.

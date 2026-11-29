@@ -53,10 +53,12 @@ const TECNOLOGIAS: Record<string, string> = {
 
 const leer = (ruta: string) => (existsSync(ruta) ? readFileSync(ruta, "utf8") : null);
 
-/** Sección "## Estado" de un CLAUDE.md, tal cual está escrita. */
-export function seccionEstado(markdown: string): string | null {
+export const seccionEstado = (markdown: string) => seccion(markdown, "Estado");
+
+/** Contenido de una sección "## Título" de un .md, tal cual está escrito. */
+export function seccion(markdown: string, titulo: string): string | null {
   const lineas = markdown.split(/\r?\n/);
-  const inicio = lineas.findIndex((l) => /^## Estado\b/.test(l));
+  const inicio = lineas.findIndex((l) => l === `## ${titulo}` || l.startsWith(`## ${titulo} `));
   if (inicio < 0) return null;
   const resto = lineas.slice(inicio + 1);
   const fin = resto.findIndex((l) => l.startsWith("## "));

@@ -33,6 +33,7 @@ export default async function Cliente({ params }: { readonly params: Promise<{ i
       <p className="suave">{TRABAJOS[brief.tipo].nombre} · {brief.cliente} · {brief.pais}{brief.contacto ? ` · ${brief.contacto}` : ""}</p>
       <div className="acciones">
         <Link className="boton" href={`/clientes/${ficha.id}/editar`}>Editar brief</Link>
+        <Link className="boton" href={`/clientes/${ficha.id}/seguimiento`}>Seguimiento y pagos</Link>
         {cotizacion && <Link className="boton principal" href={`/clientes/${ficha.id}/propuesta`}>Ver propuesta (PDF)</Link>}
         {(cotizacion?.estado === "aceptada" || cotizacion?.estado === "entregada") && (
           <Link className="boton principal" href={`/clientes/${ficha.id}/proyecto`}>Proyecto</Link>

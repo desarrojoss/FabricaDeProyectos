@@ -3,6 +3,7 @@ import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { DatoInvalido, guardarBrief, guardarCotizacion } from "@/lib/clientes";
 import { generar, publicar } from "@/lib/generador";
+import { cambiar } from "@/lib/seguimiento";
 
 export type Resultado = { error?: string; guardado?: number };
 
@@ -58,6 +59,16 @@ export async function subirAGithub(_previo: Resultado, datos: FormData): Promise
   } catch (error) {
     console.error(error);
     return { error: error instanceof Error ? error.message.slice(0, 1500) : "No se pudo subir." };
+  }
+  refresh();
+  return { guardado: Date.now() };
+}
+
+export async function enviarSeguimiento(_previo: Resultado, datos: FormData): Promise<Resultado> {
+  try {
+    cambiar(process.cwd(), String(datos.get("id")), datos);
+  } catch (error) {
+    return { error: mensaje(error) };
   }
   refresh();
   return { guardado: Date.now() };
