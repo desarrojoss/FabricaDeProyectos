@@ -13,3 +13,5 @@ Antes de empezar lee `CLAUDE.md` de la fábrica (sección «Reglas para todos lo
 2. Genera el PDF: `npm run f -- propuesta <id>` (queda en `clientes/<id>/`). Léelo: nada interno (presupuesto, notas, descuento, mercado) y sin cortes feos.
 3. Escribe el mensaje de envío en `clientes/<id>/envio-propuesta.md`: corto, resume el problema, el total y el siguiente paso ("si te sirve, con el 50 % empezamos el <fecha>"), en la voz de Joss.
 4. El orquestador la envía y luego la marca: `npm run f -- cotizar <id> estado=enviada`.
+
+**Demos (regla de Joss, 2026-12-07)**: no se arma ni se envía muestra personalizada antes de que el cliente quiera el servicio. Se le dice: «Cuando confirmes, en 24 horas tienes una idea de cómo se va a ver, y a la semana la demo del producto; de ahí vamos ajustando a tu gusto». Cumplirlo: visual en 24 h y demo en 7 días desde que confirma (con el anticipo del 50 %); todo el trabajo sigue lo que el cliente quiera.

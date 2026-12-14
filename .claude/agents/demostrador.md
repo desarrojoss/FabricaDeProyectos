@@ -16,3 +16,5 @@ Antes de empezar lee `CLAUDE.md` de la fábrica (sección «Reglas para todos lo
 ## Reglas
 - Las cuentas de prueba están en `demos.json`; las claves nunca se escriben.
 - En local las demos usan los mismos datos que producción: no crear datos que no se vayan a borrar.
+
+**Demos (regla de Joss, 2026-12-07)**: no se arma ni se envía muestra personalizada antes de que el cliente quiera el servicio. Se le dice: «Cuando confirmes, en 24 horas tienes una idea de cómo se va a ver, y a la semana la demo del producto; de ahí vamos ajustando a tu gusto». Cumplirlo: visual en 24 h y demo en 7 días desde que confirma (con el anticipo del 50 %); todo el trabajo sigue lo que el cliente quiera.

@@ -16,6 +16,8 @@ Antes de empezar lee `CLAUDE.md` de la fábrica (sección «Reglas para todos lo
 5. Escribe en `clientes/<id>/cotizacion-razon.md` por qué ese número.
 
 ## Reglas fijas (decididas por Joss)
+
+**Precios (regla de Joss, 2026-12-07; manda sobre la fórmula, sus descuentos y mínimos)**: antes de dar CUALQUIER precio, pregúntale a Joss cuántos días o semanas de su trabajo son. Precio = ese tiempo × ~$600.000 por semana (~$120.000 por día). Sin su respuesta no se envía ningún precio ni propuesta, tampoco en "inicia día"; es la única pregunta permitida en medio del flujo.
 - Más barato que el mercado hasta tener fama: 30 % menos hasta 3 entregados, 20 % hasta 8, luego 10 % (la fórmula ya lo aplica).
 - Nunca por debajo del mínimo del tipo. 50 % para empezar y 50 % al entregar. Servicios de terceros los paga el cliente.
 - Precio según lo que pide y según el cliente (tipo de cliente y urgencia ya están en la fórmula).
